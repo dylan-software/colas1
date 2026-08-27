@@ -1,0 +1,272 @@
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface2: #22263a;
+  --accent: #3a86ff;
+  --green: #57cc99;
+  --red: #e63946;
+  --yellow: #f4d35e;
+  --text: #e2e8f0;
+  --muted: #8892a4;
+  --border: #2e3348;
+  --radius: 12px;
+  --slot-size: 36px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  min-height: 100vh;
+  padding: 24px 16px 48px;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--yellow);
+  letter-spacing: 0.5px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+
+/* ============================================================
+   CONTROLS
+   ============================================================ */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+#admit-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+#admit-btn:hover:not(:disabled) {
+  background: #265fcf;
+  transform: translateY(-1px);
+}
+
+#admit-btn:disabled {
+  background: var(--surface2);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   STATUS BANNER
+   ============================================================ */
+.status-banner {
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.status-banner.ok {
+  background: #1a3a2a;
+  color: var(--green);
+  border: 1px solid var(--green);
+}
+
+.status-banner.full {
+  background: #3a1a1a;
+  color: var(--red);
+  border: 1px solid var(--red);
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  from { opacity: 1; }
+  to   { opacity: 0.6; }
+}
+
+/* ============================================================
+   SHELTER GRID
+   ============================================================ */
+.shelter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto 36px;
+}
+
+/* ============================================================
+   SHELTER CARD
+   ============================================================ */
+.shelter-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.3s;
+}
+
+.shelter-card.full {
+  border-color: var(--red);
+  background: #1c1520;
+}
+
+.shelter-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--yellow);
+  letter-spacing: 0.3px;
+}
+
+.shelter-occupancy {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ============================================================
+   SLOTS
+   ============================================================ */
+.shelter-slots {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.slot {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s;
+  position: relative;
+}
+
+.slot.occupied {
+  background: #1a2f4a;
+  border-color: var(--accent);
+}
+
+.slot.front {
+  background: #1a3a2a;
+  border-color: var(--green);
+}
+
+.family-tag {
+  font-size: 0.52rem;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+  line-height: 1;
+  padding: 2px;
+}
+
+/* ============================================================
+   RELEASE BUTTON
+   ============================================================ */
+.release-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 7px 0;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+  width: 100%;
+}
+
+.release-btn:hover:not(:disabled) {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.release-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   ACTIVITY LOG
+   ============================================================ */
+.log-section {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.log-section h2 {
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.log {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.log-entry {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-family: "Consolas", monospace;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.log-entry:first-child {
+  color: var(--text);
+}
+
+.log::-webkit-scrollbar {
+  width: 4px;
+}
+
+.log::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}

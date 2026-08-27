@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Queues — Emergency Shelter System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>⛺ Emergency Shelter System</h1>
+      <p class="subtitle">Queue-based family assignment · 6 shelters · 7 spots each</p>
+    </header>
+
+    <main>
+      <div class="controls">
+        <button id="admit-btn">+ Admit Next Family</button>
+        <div id="status-banner" class="status-banner ok">✔ Shelters available</div>
+      </div>
+
+      <div id="shelter-grid" class="shelter-grid"></div>
+
+      <section class="log-section">
+        <h2>Activity Log</h2>
+        <div id="log" class="log"></div>
+      </section>
+    </main>
+    <script src="Colas.js"></script>
+  </body>
+</html>
